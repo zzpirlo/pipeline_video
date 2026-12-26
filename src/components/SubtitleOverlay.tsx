@@ -27,13 +27,15 @@ export const SubtitleOverlay: React.FC<SubtitleOverlayProps> = ({
   const startFrame = Math.round((active.start - actStartSec) * fps);
   const endFrame = Math.round((active.end - actStartSec) * fps);
   const inFrame = Math.max(0, frame - startFrame);
-  const outFrame = Math.max(0, endFrame - frame);
+  // outFrame vaut 0 à la fin du sous-titre, 12+ quand on est encore loin de la fin.
+  const outFrame = Math.max(0, frame - (endFrame - 12));
 
   const inOpacity = interpolate(inFrame, [0, 12], [0, 1], {
     easing: theme.ease.out,
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
+  // Opacité de sortie : 1 jusqu'à 12 frames avant la fin, puis fondu enchaîné jusqu'à 0.
   const outOpacity = interpolate(outFrame, [0, 12], [1, 0], {
     easing: theme.ease.in,
     extrapolateLeft: "clamp",
@@ -51,11 +53,12 @@ export const SubtitleOverlay: React.FC<SubtitleOverlayProps> = ({
     <div
       style={{
         position: "absolute",
-        bottom: 160, // safe zone (middle ~75% vertically)
+        bottom: 160,
         left: "10%",
         right: "10%",
         textAlign: "center",
         opacity,
+        zIndex: 200,
         transform: `translateY(${rise}px)`,
         pointerEvents: "none",
       }}

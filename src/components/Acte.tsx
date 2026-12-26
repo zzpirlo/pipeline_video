@@ -78,9 +78,6 @@ export const Acte: React.FC<{
 
   return (
     <>
-      {/* Sous-titres de cet acte, calés sur le temps absolu (actStartSec + frame local de l'acte). */}
-      <SubtitleOverlay actStartSec={actStartSec} actDurationSec={actDurationSec} />
-
       {/* Plans enchaînés : chaque plan est une Sequence avec sa propre fenêtre de frames.
           from et durationInFrames sont calculés en frames (24 fps) et relatifs au début de l'acte.
           Le frame vu par PlanItem est déjà local au plan (0-based grâce à Sequence). */}
@@ -121,7 +118,7 @@ export const Acte: React.FC<{
         />
       </div>
 
-      {/* Vignette cinéma sombre (topmost layer). */}
+      {/* Vignette cinéma sombre (sous les sous-titres). */}
       <div
         style={{
           position: "absolute",
@@ -131,6 +128,10 @@ export const Acte: React.FC<{
           background: "radial-gradient(ellipse at center, transparent 56%, rgba(0,0,0,0.28) 100%)",
         }}
       />
+
+      {/* Sous-titres de cet acte, calés sur le temps absolu (actStartSec + frame local de l'acte).
+          Rendu en dernier avec zIndex élevé pour être au-dessus de tout le reste. */}
+      <SubtitleOverlay actStartSec={actStartSec} actDurationSec={actDurationSec} />
     </>
   );
 };

@@ -12,20 +12,20 @@ interface KenBurnsImageProps {
   planIndex?: number;
 }
 
-/** Calcule le mouvement de caméra d'un plan : alternance zoom-in / zoom-out / pan. */
+/** Calcule le mouvement de caméra d'un plan : alternance douce zoom-in / zoom-out / pan. */
 function cameraMotion(planIndex: number) {
   const type = planIndex % 4;
   switch (type) {
-    case 0: // zoom-in lent + pan droite
-      return { zoomTo: 1.10, panX: [-20, 30], panY: [-15, 15] };
-    case 1: // zoom-out + pan gauche
-      return { zoomTo: 0.95, panX: [30, -20], panY: [-10, 20] };
-    case 2: // zoom-in modéré + pan bas
-      return { zoomTo: 1.08, panX: [-10, 10], panY: [-25, 25] };
-    case 3: // zoom-out léger + pan haut
-      return { zoomTo: 0.97, panX: [20, -30], panY: [15, -15] };
+    case 0: // zoom-in lent + pan droite douce
+      return { zoomTo: 1.035, panX: [-9, 9], panY: [-6, 6] };
+    case 1: // zoom neutre + pan gauche douce
+      return { zoomTo: 1.00, panX: [9, -9], panY: [-6, 6] };
+    case 2: // zoom-in modéré + pan bas doux
+      return { zoomTo: 1.035, panX: [-6, 6], panY: [-9, 9] };
+    case 3: // zoom neutre léger + pan haut doux
+      return { zoomTo: 1.01, panX: [6, -6], panY: [6, -6] };
     default:
-      return { zoomTo: 1.08, panX: [-20, 20], panY: [-20, 20] };
+      return { zoomTo: 1.02, panX: [-9, 9], panY: [-9, 9] };
   }
 }
 
@@ -41,7 +41,7 @@ export const KenBurnsImage: React.FC<KenBurnsImageProps> = ({
 
   const { zoomTo, panX, panY } = cameraMotion(planIndex ?? 0);
 
-  // Ken Burns : easing fluide inOut, toujours clampé.
+  // Ken Burns : easing fluide inOut, toujours clampé. Mouvement très soft (cinéma posé).
   const scale = interpolate(frame, [0, localDuration], [1, zoomTo], {
     easing: theme.ease.inOut,
     extrapolateLeft: "clamp",
@@ -58,21 +58,21 @@ export const KenBurnsImage: React.FC<KenBurnsImageProps> = ({
     extrapolateRight: "clamp",
   });
 
-  // Tremblement de caméra dynamique (scènes surnaturelles / tension).
+  // Tremblement de caméra dynamique très léger (scènes surnaturelles / tension).
   let shakeTx = 0;
   let shakeTy = 0;
   let shakeS = 1;
   if (shake) {
-    const t = frame / 6;
-    shakeTx = Math.sin(t * 2.5) * 8 + Math.cos(t * 1.8) * 6;
-    shakeTy = Math.cos(t * 2.1) * 7 + Math.sin(t * 2.9) * 5;
-    shakeS = 1 + Math.sin(t * 3.3) * 0.012;
+    const t = frame / 8;
+    shakeTx = Math.sin(t * 2.0) * 4 + Math.cos(t * 1.5) * 3;
+    shakeTy = Math.cos(t * 1.8) * 3 + Math.sin(t * 2.4) * 2;
+    shakeS = 1 + Math.sin(t * 3.0) * 0.006;
   }
 
-  // Flash/pulsation lumineuse sur les scènes de tension (surnaturelles).
+  // Flash/pulsation lumineuse très discrète sur les scènes de tension.
   let flash = 1;
   if (shake) {
-    const pulse = Math.sin(frame / 4) * 0.06 + 0.94;
+    const pulse = Math.sin(frame / 5) * 0.03 + 0.97;
     flash = pulse;
   }
 
