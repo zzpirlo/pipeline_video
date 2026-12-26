@@ -26,6 +26,7 @@ Il s'exécute avec les pleins pouvoirs de l'agent : lire ce skill avant tout app
 9. **Pas de régénération** : ne jamais appeler l'API si le fichier cible existe déjà en local (vérifier avant tout appel).
 10. **Parallélisme** : maximum 3 à 5 requêtes API en parallèle.
 11. **Devis avant tout appel payant** : afficher le devis exact (`nombre d'images × prix unitaire`) et obtenir une confirmation avant d'effectuer les appels API facturables.
+12. **Vérification du solde en temps réel** : avant tout appel API payant, appeler `GET https://api.kie.ai/api/v1/chat/credit` avec le header `Authorization: Bearer <KIE_API_KEY>`. Attendre `{ code: 200, msg: "success", data: <nombre_de_crédits> }`. Afficher : les crédits restants, leur équivalent en dollars (1 crédit ≈ $0,005) et le nombre d'images 2K réalisables (2,5 crédits/image). Comparer ce nombre avec les scènes à générer : si le solde est insuffisant, afficher un avertissement clair (combien d'images manquent et combien de crédits/dollars il faut ajouter) avant toute demande de confirmation.
 
 ## Exemple de requête de création (klein-edit-image)
 
