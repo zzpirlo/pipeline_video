@@ -3,12 +3,13 @@ import { theme, type Theme } from "../theme";
 import { SUBTITLES } from "../lib/subtitles";
 
 interface SubtitleOverlayProps {
-  /** Temps de début de l'acte en secondes (décalage pour récaler les sous-titres). */
+  /** Temps de début absolu de l'acte (secondes) — pour caler les sous-titres sur l'audio. */
   actStartSec: number;
   /** Durée de l'acte en secondes. */
   actDurationSec: number;
 }
 
+/** Sous-titres cinéma : typographie nette, ombre portée marquée, apparition fluide. */
 export const SubtitleOverlay: React.FC<SubtitleOverlayProps> = ({
   actStartSec,
   actDurationSec,
@@ -17,14 +18,14 @@ export const SubtitleOverlay: React.FC<SubtitleOverlayProps> = ({
   const { fps } = useVideoConfig();
   const timeSec = actStartSec + frame / fps;
 
-  // Trouver le sous-titre actif à cet instant.
+  // Trouver le sous-titre actif à cet instant (temps absolu).
   const active = SUBTITLES.find((s) => timeSec >= s.start && timeSec < s.end);
 
   if (!active) return null;
 
-  // Progression d'entrée/sortie du sous-titre (±12 frames autour des bornes).
-  const startFrame = (active.start - actStartSec) * fps;
-  const endFrame = (active.end - actStartSec) * fps;
+  // Fenêtre d'entrée/sortie du sous-titre (±12 frames autour des bornes).
+  const startFrame = Math.round((active.start - actStartSec) * fps);
+  const endFrame = Math.round((active.end - actStartSec) * fps);
   const inFrame = Math.max(0, frame - startFrame);
   const outFrame = Math.max(0, endFrame - frame);
 
@@ -42,14 +43,15 @@ export const SubtitleOverlay: React.FC<SubtitleOverlayProps> = ({
 
   if (opacity <= 0) return null;
 
+  // Apparition fluide : léger mouvement de bas en haut.
   const p = spring({ frame: frame - startFrame, fps, config: theme.spring.smooth });
-  const rise = interpolate(p, [0, 1], [30, 0]);
+  const rise = interpolate(p, [0, 1], [40, 0]);
 
   return (
     <div
       style={{
         position: "absolute",
-        bottom: 180,
+        bottom: 160, // safe zone (middle ~75% vertically)
         left: "10%",
         right: "10%",
         textAlign: "center",
@@ -61,14 +63,15 @@ export const SubtitleOverlay: React.FC<SubtitleOverlayProps> = ({
       <div
         style={{
           display: "inline-block",
-          font: `700 44px ${theme.fonts.display}`,
+          font: `700 46px ${theme.fonts.display}`,
           color: "#ffffff",
           textShadow:
-            "0 2px 4px rgba(0,0,0,0.8), 0 0 20px rgba(124, 58, 237, 0.35)",
-          padding: "10px 20px",
-          borderRadius: 10,
-          background: "rgba(0, 0, 0, 0.45)",
-          backdropFilter: "blur(4px)",
+            "0 3px 6px rgba(0,0,0,0.9), 0 0 18px rgba(124, 58, 237, 0.4)",
+          padding: "12px 24px",
+          borderRadius: 12,
+          background: "rgba(0, 0, 0, 0.55)",
+          backdropFilter: "blur(6px)",
+          border: "1px solid rgba(255, 255, 255, 0.15)",
         }}
       >
         {active.text}
