@@ -5258,7 +5258,7 @@
       "characters": [],
       "prompt": "Keep only the character's face, hair, and clothing from the reference image; completely replace the background with scène dramatique without carrying over skulls, candles, or ritual props from the reference. Dark semi-realistic painted graphic novel illustration, dramatic chiaroscuro lighting, rich shadows, subtle film grain, cinematic composition, anime style. no text, no watermark, no typography, no speech bubbles, clean full-bleed illustration.",
       "input": {
-        "prompt": "And above all for accepting to sacrifice an innocent. villa interior bedroom in bright daylight. Bright warm daylight, harsh sunlit shadows, dusty atmosphere, bright midday sun, somber cautionary mood, medium shot. Dark semi-realistic painted graphic novel illustration, rich shadows, subtle film grain, anime cinematic style, 16:9. no text, no watermark, no typography, no speech bubbles, clean full-bleed illustration.",
+        "prompt": "Somber close-up of Idriss standing inside Mangalou's sunlit bedroom, looking down in shock and realization at a shattered dark mobile phone on the wooden floor, dramatic shadows, dark semi-realistic painted graphic novel illustration, 16:9, no text, no watermark, clean full-bleed illustration",
         "aspect_ratio": "16:9",
         "resolution": "2K",
         "output_format": "png",
